@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای سریع هوش مصنوعی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;
+--bg:light-dark(#ffffff,#0d2c4b);--ink:light-dark(#0a2540,#eef6fc);--soft:light-dark(#4a6178,#a9c3d8);
+--card:light-dark(#eaf6ff,#123a60);--line:light-dark(#cfe4f3,#1f4c75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.9 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);font-weight:800}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.en{direction:ltr;unicode-bidi:isolate;font-family:Vazirmatn,system-ui,sans-serif}
+
+/* hero */
+.hero{background:var(--sea);color:#fff;padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{color:#cfe6f7;font-size:20px}
+.tag{display:inline-block;background:var(--pink);color:#fff;border-radius:99px;padding:2px 14px;font-size:15px;margin-bottom:16px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* demo */
+.demo{background:#0f3357;border:1px solid #23537f;border-radius:22px;padding:22px}
+.demo .q{font-size:14px;color:var(--sky);margin-bottom:6px}
+.sent{font-size:26px;font-weight:600;min-height:2.2em;color:#fff}
+.sent b{color:var(--sky);font-weight:800}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;background:none;border:0;color:#fff;font:inherit;font-size:18px;cursor:pointer;padding:4px;border-radius:10px;min-height:44px;text-align:start}
+.bar:hover,.bar:focus-visible{background:#164572;outline:2px solid var(--sky)}
+.bar i{display:block;height:16px;border-radius:8px;background:var(--sky)}
+.bar:first-child i{background:var(--pink)}
+.bar span:last-child{color:#cfe6f7;font-size:15px;text-align:end}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid #3a6a96;background:transparent;color:#fff;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--sky);outline:none;background:#164572}
+.btn.on{background:var(--sky);color:var(--sea);border-color:var(--sky)}
+.demo small{display:block;color:#9fbfd8;font-size:13px;margin-top:10px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sea);border-bottom:1px solid #23537f}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px 20px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;color:#cfe6f7;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+nav a:hover,nav a.cur{background:var(--sky);color:var(--sea)}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--card)}
+.num{color:var(--pink);font-weight:800;font-size:18px;display:block;margin-bottom:4px}
+.lead{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:22px 0}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+section:nth-of-type(odd) .box{background:var(--card)}
+.box h3{margin-bottom:.3em}
+.box p{margin:0;color:var(--soft);font-size:17px}
+.like{border-inline-start:6px solid var(--pink);background:var(--bg);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:19px}
+section:nth-of-type(odd) .like{background:var(--card)}
+.like strong{color:var(--pink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0;counter-reset:s}
+.steps div{background:var(--sea);color:#fff;border-radius:16px;padding:16px;font-size:16px;position:relative}
+.steps div b{display:block;color:var(--sky);font-size:18px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.vs div{border-radius:16px;padding:18px 20px;font-size:17px}
+.bad{background:light-dark(#ffe6ee,#4a1f33)}
+.good{background:light-dark(#dff4e6,#173f2b)}
+.vs em{font-style:normal;font-weight:800;display:block;margin-bottom:6px}
+.vs q{display:block;quotes:none;font-weight:600}
+details.check{margin-top:28px;background:var(--sea);color:#fff;border-radius:18px;padding:0}
+details.check summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:19px;list-style:none;min-height:44px}
+details.check summary::-webkit-details-marker{display:none}
+
+details.check p{padding:0 22px 20px;margin:0;color:#cfe6f7;max-width:none}
+details.check p b{color:var(--sky)}
+ul.clean{padding-inline-start:1.2em;margin:0 0 1em}
+ul.clean li{margin-bottom:.4em}
+.plan{display:grid;gap:10px;margin:22px 0}
+.plan div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.plan b{color:var(--pink)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gl div{border-bottom:1px solid var(--line);padding:10px 0}
+.gl b{display:block}
+.gl span{color:var(--soft);font-size:16px}
+.tokens{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;direction:ltr;justify-content:flex-end}
+.tokens span{padding:4px 10px;border-radius:8px;font-size:17px;color:var(--sea)}
+footer{background:var(--sea);color:#cfe6f7;padding:40px 0;font-size:16px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">راهنمای مبتدی · روش فاینمن</span>
+      <h1>هوش مصنوعی، به زبان ساده</h1>
+      <p>از «هوش مصنوعی چیست» تا ساختن اتوماسیون و برنامه با حرف زدن. هر بخش یک مثال روزمره دارد و در آخر از شما می‌خواهد آن را در یک جمله توضیح دهید. اگر بتوانید ساده توضیحش بدهید، یعنی واقعاً فهمیده‌اید.</p>
+      <p style="font-size:17px">کلید ← و → روی کیبورد بین بخش‌ها جابه‌جا می‌کند.</p>
+    </div>
+    <div class="demo" aria-live="polite">
+      <div class="q">مدل زبانی در اصل فقط این کار را می‌کند: حدس کلمه‌ی بعدی</div>
+      <div class="row" id="starts"></div>
+      <div class="sent" id="sent"></div>
+      <div class="bars" id="bars"></div>
+      <div class="row"><button class="btn" id="reset">از اول</button></div>
+      <small>روی یک کلمه بزنید تا به جمله اضافه شود. درصدها نمونه‌ی ساختگی برای آموزش‌اند.</small>
+    </div>
+  </div>
+</header>
+
+<nav><div class="scroll" id="nav"></div></nav>
+
+<main>
+
+<section id="what"><div class="wrap">
+  <span class="num">بخش ۱</span>
+  <h2>هوش مصنوعی چیست؟</h2>
+  <p class="lead">هوش مصنوعی برنامه‌ای است که به‌جای اینکه قدم‌به‌قدم به آن دستور بدهیم، از روی <b>مثال‌های خیلی زیاد</b> یاد می‌گیرد.</p>
+  <div class="like"><strong>مثل یک کودک:</strong> به بچه تعریف «گربه» را نمی‌گوییم؛ صد بار گربه نشانش می‌دهیم تا خودش بفهمد. هوش مصنوعی هم میلیون‌ها مثال می‌بیند و الگو پیدا می‌کند.</div>
+  <div class="grid">
+    <div class="box"><h3>برنامه‌نویسی قدیمی</h3><p>ما قانون می‌نویسیم: «اگر ایمیل کلمه‌ی جایزه داشت، اسپم است.»</p></div>
+    <div class="box"><h3>یادگیری ماشین</h3><p>هزاران ایمیل اسپم و سالم نشانش می‌دهیم؛ خودش قانون را کشف می‌کند.</p></div>
+    <div class="box"><h3>هوش مصنوعی مولد</h3><p>نه‌فقط تشخیص می‌دهد، بلکه <b>چیز تازه می‌سازد</b>: متن، عکس، صدا، کد.</p></div>
+  </div>
+  <details class="check"><summary>حالا شما با یک جمله توضیح بدهید: هوش مصنوعی چیست؟</summary><p>جواب نمونه: <b>برنامه‌ای که با دیدن مثال‌های زیاد، الگو یاد می‌گیرد و می‌تواند جواب بدهد یا چیز تازه بسازد.</b></p></details>
+</div></section>
+
+<section id="llm"><div class="wrap">
+  <span class="num">بخش ۲</span>
+  <h2>مدل زبانی بزرگ (<span class="en">LLM</span>) چطور کار می‌کند؟</h2>
+  <p class="lead">ChatGPT، Claude و Gemini همه «مدل زبانی بزرگ» هستند. کارشان در اصل یک چیز است: <b>حدس زدن کلمه‌ی بعدی</b>، بارها و بارها، تا یک جواب کامل ساخته شود.</p>
+  <div class="like"><strong>مثل پیشنهاد کلمه در کیبورد گوشی:</strong> وقتی می‌نویسید «سلام، حالت»، گوشی پیشنهاد می‌دهد «چطوره». مدل زبانی همان است، ولی تقریباً کل اینترنت و کتاب‌ها را خوانده؛ برای همین پیشنهادهایش آن‌قدر هوشمند به نظر می‌رسد.</div>
+  <div class="steps">
+    <div><b>۱. آموزش</b>متن‌های بسیار زیادی خوانده می‌شود.</div>
+    <div><b>۲. الگو</b>یاد می‌گیرد کدام کلمه معمولاً بعد از کدام می‌آید.</div>
+    <div><b>۳. تنظیم</b>آدم‌ها یادش می‌دهند مؤدب و مفید جواب بدهد.</div>
+    <div><b>۴. جواب</b>شما می‌پرسید، او کلمه‌به‌کلمه جواب می‌سازد.</div>
+  </div>
+  <p>نکته‌ی مهم: مدل «فکر» یا «حافظه» به معنای انسانی ندارد. چیزی را از جایی «جست‌وجو» نمی‌کند، مگر اینکه ابزار جست‌وجو به آن داده باشیم. جوابش <b>محتمل‌ترین</b> ادامه است، نه لزوماً درست‌ترین.</p>
+  <details class="check"><summary>با یک جمله: ChatGPT چطور جواب می‌دهد؟</summary><p>جواب نمونه: <b>مثل پیشنهاد کلمه‌ی کیبورد، ولی خیلی قوی‌تر؛ کلمه‌ی بعدی را حدس می‌زند و این کار را تکرار می‌کند.</b></p></details>
+</div></section>
+
+<section id="tokens"><div class="wrap">
+  <span class="num">بخش ۳</span>
+  <h2>توکن و حافظه‌ی گفتگو</h2>
+  <p class="lead">مدل متن را کلمه‌به‌کلمه نمی‌خواند؛ آن را به تکه‌های کوچکی به نام <b>توکن</b> می‌شکند. هزینه و محدودیت مدل‌ها با توکن حساب می‌شود.</p>
+  <div class="tokens" aria-label="نمونه‌ی شکستن جمله به توکن"><span style="background:#8fd3ff">Un</span><span style="background:#ffb3c7">believ</span><span style="background:#c7e9b0">able</span><span style="background:#ffe29a"> results</span><span style="background:#d9c8ff">!</span></div>
+  <div class="like"><strong>مثل قطعه‌های لگو:</strong> کلمه‌ها از قطعه‌های کوچک‌تر ساخته می‌شوند. متن فارسی معمولاً به توکن‌های بیشتری از انگلیسی شکسته می‌شود.</div>
+  <div class="grid">
+    <div class="box"><h3>پنجره‌ی متن (<span class="en">Context window</span>)</h3><p>مقدار متنی که مدل در یک لحظه می‌تواند «جلوی چشمش» داشته باشد. مثل اندازه‌ی میز کار: هرچه بزرگ‌تر، کاغذ بیشتری جا می‌شود.</p></div>
+    <div class="box"><h3>گفتگوی خیلی طولانی</h3><p>وقتی میز پر شود، قسمت‌های قدیمی گفتگو کم‌رنگ یا فراموش می‌شوند. برای موضوع جدید، گفتگوی جدید باز کنید.</p></div>
+    <div class="box"><h3>هزینه</h3><p>سرویس‌های پولی بر اساس تعداد توکن ورودی و خروجی حساب می‌کنند. متن کوتاه‌تر یعنی ارزان‌تر و سریع‌تر.</p></div>
+  </div>
+  <details class="check"><summary>با یک جمله: توکن و پنجره‌ی متن چیست؟</summary><p>جواب نمونه: <b>توکن تکه‌ی کوچک متن است و پنجره‌ی متن اندازه‌ی میزی است که مدل همه‌ی آن تکه‌ها را یک‌جا رویش می‌بیند.</b></p></details>
+</div></section>
+
+<section id="prompt"><div class="wrap">
+  <span class="num">بخش ۴</span>
+  <h2>پرامپت خوب بنویسید</h2>
+  <p class="lead">پرامپت یعنی دستوری که به هوش مصنوعی می‌دهید. کیفیت جواب تقریباً همیشه به کیفیت دستور بستگی دارد.</p>
+  <div class="like"><strong>مثل کار سپردن به یک کارمند تازه‌وارد باهوش:</strong> او خیلی بلد است ولی شما و کارتان را نمی‌شناسد. هرچه زمینه‌ی بیشتری بدهید، کار بهتری تحویل می‌گیرید.</div>
+  <div class="steps">
+    <div><b>نقش</b>«تو یک معلم ریاضی صبور هستی.»</div>
+    <div><b>زمینه</b>«شاگردم ۱۲ ساله است و از کسر می‌ترسد.»</div>
+    <div><b>وظیفه</b>«کسر را با مثال پیتزا توضیح بده.»</div>
+    <div><b>قالب</b>«حداکثر ۵ جمله، با یک سؤال تمرینی.»</div>
+    <div><b>مثال</b>«لحنی مثل این متن داشته باش: ...»</div>
+  </div>
+  <div class="vs">
+    <div class="bad"><em>پرامپت ضعیف</em><q>یه ایمیل بنویس.</q></div>
+    <div class="good"><em>پرامپت خوب</em><q>یک ایمیل کوتاه و مؤدبانه به مشتری بنویس که سفارشش دو روز دیرتر می‌رسد. عذرخواهی کن، ۱۰٪ تخفیف پیشنهاد بده و زیر ۸۰ کلمه نگهش دار.</q></div>
+  </div>
+  <h3>سه ترفند ساده</h3>
+  <ul class="clean">
+    <li><b>گفتگو کنید، نه یک‌بار سفارش:</b> اگر جواب خوب نبود بگویید «کوتاه‌ترش کن» یا «رسمی‌تر».</li>
+    <li><b>بگذارید سؤال کند:</b> «قبل از نوشتن، هر سؤالی لازم داری از من بپرس.»</li>
+    <li><b>قدم‌به‌قدم:</b> برای کار سخت بگویید «اول برنامه بده، بعد انجامش بده.»</li>
+  </ul>
+  <details class="check"><summary>با یک جمله: پرامپت خوب چه ویژگی‌ای دارد؟</summary><p>جواب نمونه: <b>مثل توضیح کار به یک کارمند تازه: نقش، زمینه، کار دقیق و شکل خروجی را می‌گوید.</b></p></details>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <span class="num">بخش ۵</span>
+  <h2>ابزارهای اصلی</h2>
+  <p class="lead">لازم نیست همه را یاد بگیرید. یکی را انتخاب کنید و هر روز با آن کار کنید. همه نسخه‌ی رایگان دارند.</p>
+  <div class="grid">
+    <div class="box"><h3 class="en" style="text-align:right">ChatGPT</h3><p>محبوب‌ترین دستیار گفتگو، از شرکت OpenAI. همه‌کاره: نوشتن، عکس ساختن، صحبت صوتی.</p></div>
+    <div class="box"><h3 class="en" style="text-align:right">Claude</h3><p>از شرکت Anthropic. در نوشتن، خواندن فایل‌های طولانی و برنامه‌نویسی قوی است.</p></div>
+    <div class="box"><h3 class="en" style="text-align:right">Gemini</h3><p>از گوگل. با جیمیل، گوگل‌درایو و جست‌وجوی گوگل خوب جفت می‌شود.</p></div>
+    <div class="box"><h3>ابزارهای تخصصی</h3><p>ساخت عکس، ساخت ویدیو، تبدیل متن به صدا، جست‌وجوی هوشمند در وب با منبع.</p></div>
+  </div>
+  <div class="like"><strong>مثل جعبه‌ابزار:</strong> چکش و آچار و پیچ‌گوشتی همه ابزارند ولی هر کدام برای کاری بهترند. اگر جوابی از یک دستیار راضی‌تان نکرد، همان سؤال را از دیگری بپرسید.</div>
+  <details class="check"><summary>با یک جمله: از کجا شروع کنم؟</summary><p>جواب نمونه: <b>یک دستیار مثل ChatGPT یا Claude را انتخاب کن و کارهای واقعی روزانه‌ات را به آن بده.</b></p></details>
+</div></section>
+
+<section id="safety"><div class="wrap">
+  <span class="num">بخش ۶</span>
+  <h2>توهم و ایمنی</h2>
+  <p class="lead">هوش مصنوعی گاهی با اطمینان کامل <b>چیز غلط</b> می‌گوید: منبعی که وجود ندارد، عددی ساختگی، قانونی اشتباه. به این می‌گویند <b>توهم</b> (<span class="en">Hallucination</span>).</p>
+  <div class="like"><strong>مثل دوستی که هیچ‌وقت نمی‌گوید «نمی‌دانم»:</strong> چون کارش حدس محتمل‌ترین کلمه است، وقتی جواب را نمی‌داند، یک جواب خوش‌ظاهر می‌سازد.</div>
+  <div class="grid">
+    <div class="box"><h3>چک کنید</h3><p>عدد، تاریخ، قانون، دارو و منبع را همیشه از یک جای معتبر دوباره بررسی کنید.</p></div>
+    <div class="box"><h3>منبع بخواهید</h3><p>بگویید «منبعت را بگو» و لینک را خودتان باز کنید.</p></div>
+    <div class="box"><h3>اطلاعات خصوصی نه</h3><p>رمز عبور، شماره‌ی کارت، اطلاعات پزشکی یا اسناد محرمانه‌ی شرکت را وارد نکنید.</p></div>
+    <div class="box"><h3>تصمیم نهایی با شماست</h3><p>هوش مصنوعی دستیار است، نه مسئول. در کارهای مهم مالی، پزشکی و حقوقی با متخصص مشورت کنید.</p></div>
+  </div>
+  <details class="check"><summary>با یک جمله: توهم چیست و چه کنیم؟</summary><p>جواب نمونه: <b>وقتی مدل با اطمینان چیز غلط می‌سازد؛ پس واقعیت‌های مهم را همیشه خودمان چک می‌کنیم.</b></p></details>
+</div></section>
+
+<section id="auto"><div class="wrap">
+  <span class="num">بخش ۷</span>
+  <h2>اتوماسیون: کارهای تکراری را بسپارید</h2>
+  <p class="lead">اتوماسیون یعنی برنامه‌ها خودشان به هم خبر بدهند و کار را جلو ببرند، بدون اینکه شما کپی و پیست کنید. ابزارهای معروف: <span class="en">n8n</span>، <span class="en">Zapier</span>، <span class="en">Make</span>.</p>
+  <div class="like"><strong>مثل دومینو:</strong> یک اتفاق (ماشه) اولین مهره را می‌اندازد و بقیه خودشان پشت سر هم می‌افتند. قانونش ساده است: «<b>وقتی این شد ← آن کار را بکن</b>».</div>
+  <h3>یک مثال واقعی</h3>
+  <div class="steps">
+    <div><b>ماشه</b>یک ایمیل از مشتری می‌رسد.</div>
+    <div><b>هوش مصنوعی</b>ایمیل را خلاصه می‌کند و می‌فهمد فوری است یا نه.</div>
+    <div><b>ثبت</b>نام و درخواست در یک جدول (گوگل‌شیت) ذخیره می‌شود.</div>
+    <div><b>خبر</b>اگر فوری بود، یک پیام در تلگرام برای شما می‌آید.</div>
+  </div>
+  <p>این را بدون یک خط کد، با کشیدن و وصل کردن چند جعبه در <span class="en">n8n</span> یا <span class="en">Zapier</span> می‌سازید. هوش مصنوعی فقط یکی از جعبه‌هاست؛ جایی که «فکر کردن» لازم است.</p>
+  <ul class="clean">
+    <li><b>ایده‌های شروع:</b> فاکتورهای ایمیل را خودکار در جدول بریز؛ پیام‌های فرم سایت را دسته‌بندی کن؛ هر صبح خلاصه‌ی اخبار حوزه‌ات را بفرست.</li>
+    <li><b>قانون طلایی:</b> هر کاری را که هفته‌ای چند بار دستی تکرار می‌کنید، می‌شود اتوماتیک کرد.</li>
+  </ul>
+  <details class="check"><summary>با یک جمله: اتوماسیون چیست؟</summary><p>جواب نمونه: <b>یک زنجیره‌ی دومینویی از برنامه‌ها که با یک اتفاق شروع می‌شود و کار تکراری را خودش انجام می‌دهد.</b></p></details>
+</div></section>
+
+<section id="agents"><div class="wrap">
+  <span class="num">بخش ۸</span>
+  <h2>ایجنت (<span class="en">AI Agent</span>)</h2>
+  <p class="lead">چت‌بات فقط حرف می‌زند. ایجنت <b>دست هم دارد</b>: می‌تواند ابزار استفاده کند، مثل جست‌وجو در وب، فرستادن ایمیل، خواندن فایل، کار با سایت‌ها.</p>
+  <div class="like"><strong>مثل فرق مشاور با دستیار:</strong> مشاور می‌گوید «باید بلیت بخری». دستیار می‌رود، قیمت‌ها را مقایسه می‌کند، بلیت را رزرو می‌کند و به شما خبر می‌دهد.</div>
+  <div class="steps">
+    <div><b>۱. فکر</b>«برای این هدف، قدم بعدی چیست؟»</div>
+    <div><b>۲. عمل</b>از یک ابزار استفاده می‌کند.</div>
+    <div><b>۳. نگاه</b>نتیجه را می‌بیند.</div>
+    <div><b>۴. تکرار</b>تا وقتی کار تمام شود.</div>
+  </div>
+  <div class="grid">
+    <div class="box"><h3>اتوماسیون</h3><p>مسیر از قبل مشخص است؛ مثل قطار روی ریل.</p></div>
+    <div class="box"><h3>ایجنت</h3><p>خودش مسیر را انتخاب می‌کند؛ مثل راننده‌ی تاکسی. انعطاف بیشتر، ولی نظارت بیشتر هم لازم دارد.</p></div>
+  </div>
+  <p>برای کارهای حساس مثل پرداخت یا ارسال ایمیل به مشتری، بهتر است ایجنت قبل از انجام <b>از شما تأیید بگیرد</b>.</p>
+  <details class="check"><summary>با یک جمله: فرق چت‌بات و ایجنت؟</summary><p>جواب نمونه: <b>چت‌بات فقط جواب می‌دهد؛ ایجنت با ابزارها خودش کار را قدم‌به‌قدم انجام می‌دهد.</b></p></details>
+</div></section>
+
+<section id="vibe"><div class="wrap">
+  <span class="num">بخش ۹</span>
+  <h2>وایب کدینگ: ساختن برنامه با حرف زدن</h2>
+  <p class="lead">وایب کدینگ یعنی به‌جای نوشتن کد، <b>به زبان ساده توضیح می‌دهید</b> چه می‌خواهید و هوش مصنوعی کد را می‌نویسد. شما نتیجه را امتحان می‌کنید و می‌گویید چه چیزی عوض شود.</p>
+  <div class="like"><strong>مثل کارفرمای ساختمان:</strong> لازم نیست خودتان آجر بچینید؛ ولی باید بدانید چه خانه‌ای می‌خواهید، نقشه را واضح بگویید و کار را مرتب بازدید کنید.</div>
+  <div class="grid">
+    <div class="box"><h3 class="en" style="text-align:right">Lovable · Bolt · Replit</h3><p>در مرورگر؛ مناسب شروع. می‌گویید «یک سایت رزرو نوبت آرایشگاه بساز» و چند دقیقه بعد نسخه‌ی اولیه آماده است.</p></div>
+    <div class="box"><h3 class="en" style="text-align:right">Cursor</h3><p>ویرایشگر کد با هوش مصنوعی داخلش. برای وقتی که کمی جلوتر رفتید.</p></div>
+    <div class="box"><h3 class="en" style="text-align:right">Claude Code</h3><p>یک ایجنت برنامه‌نویس که خودش فایل‌ها را می‌خواند، کد می‌نویسد، تست می‌کند و درست می‌کند.</p></div>
+  </div>
+  <h3>چرخه‌ی کار</h3>
+  <div class="steps">
+    <div><b>توضیح</b>چه می‌خواهی و برای چه کسی.</div>
+    <div><b>ساخت</b>هوش مصنوعی نسخه‌ی اول را می‌سازد.</div>
+    <div><b>امتحان</b>خودت کلیک کن و ببین.</div>
+    <div><b>اصلاح</b>«این دکمه را بزرگ‌تر کن»، «این خطا را درست کن».</div>
+  </div>
+  <ul class="clean">
+    <li><b>کوچک شروع کنید:</b> اول یک صفحه، بعد ویژگی بعدی. نه همه‌چیز با هم.</li>
+    <li><b>خطا را کامل کپی کنید</b> و به خودش بدهید؛ معمولاً خودش درستش می‌کند.</li>
+    <li><b>مراقب باشید:</b> قبل از اینکه برنامه با پول یا اطلاعات مردم کار کند، از یک برنامه‌نویس بخواهید امنیتش را بررسی کند.</li>
+  </ul>
+  <details class="check"><summary>با یک جمله: وایب کدینگ چیست؟</summary><p>جواب نمونه: <b>ساختن نرم‌افزار با توضیح دادن به زبان ساده، در حالی که هوش مصنوعی کد را می‌نویسد و ما نتیجه را می‌سنجیم.</b></p></details>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <span class="num">بخش ۱۰</span>
+  <h2>برنامه‌ی هفت‌روزه‌ی شروع</h2>
+  <p class="lead">روزی ۳۰ دقیقه. هدف این است که در پایان هفته یک کار واقعی را با هوش مصنوعی انجام داده باشید.</p>
+  <div class="plan" id="days"></div>
+  <details class="check"><summary>آزمون نهایی فاینمن: کل این راهنما را برای یک دوست در سه جمله توضیح بدهید.</summary><p>جواب نمونه: <b>مدل‌های زبانی کلمه‌ی بعدی را حدس می‌زنند، پس با دستور واضح جواب خوب می‌دهند ولی باید چکشان کرد. با اتوماسیون و ایجنت می‌شود کارهای تکراری را به آن‌ها سپرد. و با وایب کدینگ می‌شود فقط با توضیح دادن، برنامه ساخت.</b></p></details>
+</div></section>
+
+<section id="words"><div class="wrap">
+  <span class="num">واژه‌نامه</span>
+  <h2>کلمه‌هایی که زیاد می‌شنوید</h2>
+  <div class="gl" id="gloss"></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>تکنیک فاینمن در چهار قدم: ۱) یک مفهوم را انتخاب کن ۲) آن را طوری توضیح بده که یک کودک بفهمد ۳) جایی که گیر کردی، برگرد و دوباره یاد بگیر ۴) ساده‌تر کن و با مثال بگو.</p>
+  <p style="margin:0">ابزارها و قابلیت‌هایشان سریع عوض می‌شوند؛ نام‌ها را به‌عنوان نقطه‌ی شروع ببینید.</p>
+</div></footer>
+
+<script>
+{
+const S=[
+ {t:"امروز هوا خیلی",o:[["سرد",48],["گرم",30],["خوب",14],["ابری",8]]},
+ {t:"یک فنجان",o:[["چای",55],["قهوه",35],["آب",7],["شیر",3]]},
+ {t:"من دارم فارسی",o:[["یاد",46],["صحبت",28],["می‌خوانم",16],["تمرین",10]]}
+];
+const nxt={"یاد":[["می‌گیرم",80],["می‌دهم",20]],"صحبت":[["می‌کنم",90],["نمی‌کنم",10]],"تمرین":[["می‌کنم",92],["کردم",8]]};
+const end=[[".",62],["است",28],["!",10]];
+const $=id=>document.getElementById(id);
+let cur=0,words=[];
+function bars(opts){
+  $("bars").innerHTML=opts.map(([w,p])=>`<button class="bar" data-w="${w}"><span>${w}</span><i style="width:${p}%"></i><span>٪${p.toLocaleString('fa-IR')}</span></button>`).join('');
+}
+function draw(){
+  $("starts").innerHTML=S.map((s,i)=>`<button class="btn${i===cur?' on':''}" data-i="${i}">${s.t} ...</button>`).join('');
+  $("sent").innerHTML=S[cur].t+" "+words.map(w=>`<b>${w}</b>`).join(" ");
+  const last=words[words.length-1];
+  if(!words.length)bars(S[cur].o);
+  else if(nxt[last])bars(nxt[last]);
+  else if(words.length<3&&last!=="."&&last!=="!")bars(end);
+  else $("bars").innerHTML='<div style="color:#cfe6f7">جمله کامل شد. مدل‌های واقعی همین کار را هزاران بار در ثانیه انجام می‌دهند.</div>';
+}
+$("starts").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;cur=+b.dataset.i;words=[];draw()});
+$("bars").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;words.push(b.dataset.w);draw()});
+$("reset").addEventListener("click",()=>{words=[];draw()});
+draw();
+
+const days=[
+ ["روز ۱","یک حساب رایگان در ChatGPT یا Claude بسازید و درباره‌ی کار یا علاقه‌تان ده سؤال بپرسید."],
+ ["روز ۲","یک ایمیل یا پیام واقعی را با فرمول نقش، زمینه، وظیفه و قالب بنویسید و سه بار اصلاحش کنید."],
+ ["روز ۳","یک فایل PDF یا متن طولانی بدهید و بخواهید خلاصه کند؛ بعد سه نکته‌اش را خودتان چک کنید."],
+ ["روز ۴","از آن بخواهید چیزی را به شما درس بدهد و بعد از شما امتحان بگیرد (خود تکنیک فاینمن)."],
+ ["روز ۵","در Zapier یا n8n یک اتوماسیون سه‌مرحله‌ای ساده بسازید، مثلاً ایمیل ← خلاصه ← پیام."],
+ ["روز ۶","در Lovable یا Replit یک صفحه‌ی ساده بسازید: لیست کارها، کارت ویزیت یا ماشین‌حساب."],
+ ["روز ۷","یک کار تکراری واقعی زندگی‌تان را انتخاب کنید و بنویسید هوش مصنوعی کجای آن کمک می‌کند. شروعش کنید."]
+];
+$("days").innerHTML=days.map(([d,t])=>`<div><b>${d}</b><span>${t}</span></div>`).join('');
+
+const gl=[
+ ["هوش مصنوعی (AI)","برنامه‌ای که از مثال‌ها یاد می‌گیرد."],
+ ["مدل زبانی (LLM)","مدلی که با حدس کلمه‌ی بعدی متن می‌سازد."],
+ ["پرامپت","دستور یا سؤالی که به مدل می‌دهید."],
+ ["توکن","تکه‌ی کوچک متن؛ واحد شمارش و هزینه."],
+ ["پنجره‌ی متن","حداکثر متنی که مدل هم‌زمان می‌بیند."],
+ ["توهم","جواب غلطی که با اطمینان گفته می‌شود."],
+ ["اتوماسیون","زنجیره‌ی خودکار «وقتی این شد ← آن را بکن»."],
+ ["ایجنت","هوش مصنوعی‌ای که با ابزارها خودش کار را انجام می‌دهد."],
+ ["وایب کدینگ","ساختن نرم‌افزار با توضیح به زبان ساده."],
+ ["API","دری که برنامه‌ها از آن با هم حرف می‌زنند."],
+ ["RAG","وصل کردن مدل به اسناد خودتان تا از روی آن‌ها جواب دهد."],
+ ["چندوجهی (Multimodal)","مدلی که علاوه بر متن، عکس و صدا هم می‌فهمد."]
+];
+$("gloss").innerHTML=gl.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+const secs=[...document.querySelectorAll("main section")];
+$("nav").innerHTML=secs.map(s=>`<a href="#${s.id}">${s.querySelector("h2").textContent.split(":")[0].replace(/\(.*?\)/,"").trim()}</a>`).join('');
+const links=[...document.querySelectorAll("#nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+e.target.id));const c=document.querySelector("#nav a.cur");c&&c.scrollIntoView({block:"nearest",inline:"nearest"})}})},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(s=>io.observe(s));
+addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea"))return;
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+  const y=scrollY+80;let i=secs.findIndex(s=>s.offsetTop>y)-1;if(i<-1)i=secs.length-1;
+  const n=e.key==="ArrowLeft"?i+1:i-1;
+  if(n<0){scrollTo({top:0});return}
+  if(secs[n]){e.preventDefault();secs[n].scrollIntoView()}
+});
+}
+</script>
+</body>
+</html>

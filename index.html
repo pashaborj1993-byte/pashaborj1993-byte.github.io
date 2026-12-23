@@ -7,13 +7,15 @@
 <meta name="description" content="AI automation developer in France. I build AI agents and automations that take real work off people's plates.">
 <meta property="og:title" content="Pasha Borjkhani · AI automation developer">
 <meta property="og:description" content="Building AI agents and automations that take real work off people's plates.">
+<meta property="og:image" content="https://pashaborj1993-byte.github.io/img/countermind.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pashaborj1993-byte.github.io/">
 <link rel="canonical" href="https://pashaborj1993-byte.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1433'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23f7e463'/%3E%3Ctext x='28' y='46' font-family='sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EPB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@500&family=Vazirmatn:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b1433;--navy2:#121d45;--line:#26325f;--ink:#0b1433;--paper:#f5f4f0;--card:#fff;--muted:#5a6080;--teal:#4fc1c6;--blue:#3b4fd8;--yellow:#f7e463;--red:#e8452c;--soft:#c9cfe8}
 *{box-sizing:border-box;min-width:0}
@@ -47,6 +49,36 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:
 .kpis div{padding:26px 24px 30px;border-right:1px solid var(--line)}.kpis div:last-child{border-right:0}
 .kpis b{display:block;font:800 clamp(28px,3.4vw,40px)/1 "Red Hat Display",sans-serif;color:var(--yellow)}
 .kpis span{display:block;color:var(--soft);font-size:15px;margin-top:8px;line-height:1.4}
+/* video */
+.cm{background:#080e20;color:#fff;border-top:1px solid var(--line)}
+.cm .eyebrow{color:#f5a524}
+.cmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.cmhead .lede{margin:0;color:var(--soft)}
+.vid{position:relative;display:block;overflow:hidden;background:#0b1220;color:#fff;text-decoration:none;aspect-ratio:16/9}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.vid video{opacity:0;transition:opacity .3s}.vid.on video{opacity:1}
+.vid .play{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 16px 0 13px;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:700;font-size:15px;box-shadow:0 4px 18px rgba(4,8,22,.4);transition:background .15s}
+.vid .play::before{content:"";border-left:11px solid var(--navy);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vid:hover .play{background:#fff}
+.vid:focus-visible{outline-offset:-4px}
+.vid.big{border-radius:20px;border:1px solid var(--line);margin-top:40px}
+.vid.big .play{left:28px;bottom:28px;min-height:56px;font-size:18px;padding:0 24px 0 20px}
+.cmstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.cmstats .stat{background:#111a2e;border:1px solid #22304d}
+.small{color:#8a93bd;font-size:14px;margin:18px 0 0}
+.demos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:44px}
+.demos .card{grid-column:span 2}.demos .half{grid-column:span 3}
+.demos .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.demos .wide .vid{height:100%}.demos .wide>div{padding:34px;justify-content:center}.demos .wide p{flex:none;font-size:17px}.demos .wide h3{font-size:30px}
+.demos .tags li{background:#1d2a5c;color:var(--soft)}
+.dark .eyebrow.sub{margin-top:88px}
+.fa .card{background:var(--card);border-color:#e2e4ee}.fa .card p{color:var(--muted)}.fa .card .links a{color:var(--blue)}
+.fa .card h3[lang=fa]{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.5;direction:rtl;text-align:right}
+dialog{border:0;padding:0;background:none;width:min(1200px,94vw);max-width:none;max-height:none;color:#fff;overflow:visible}
+dialog::backdrop{background:rgba(4,8,22,.9)}
+dialog video{width:100%;max-height:80vh;display:block;border-radius:14px;background:#000}
+.dbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px;font:700 20px "Red Hat Display",sans-serif}
+.dbar button{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #5b6799;background:var(--navy);color:#fff;cursor:pointer}.dbar button:hover{border-color:var(--teal)}
 /* sections */
 section{padding:88px 0}
 .eyebrow{font:500 14px "Red Hat Mono",monospace;color:var(--blue);margin:0 0 12px}
@@ -68,7 +100,7 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:800;max-width:22ch}
 .stat b{display:block;font:800 clamp(26px,3vw,36px)/1.05 "Red Hat Display",sans-serif}
 .stat span{display:block;color:var(--soft);font-size:14px;margin-top:8px;line-height:1.4}
 .stat:nth-child(4n+1) b{color:var(--yellow)}.stat:nth-child(4n+2) b{color:var(--teal)}.stat:nth-child(4n+3) b{color:#fff}.stat:nth-child(4n) b{color:#ff8a73}
-.shot{grid-column:1/-1;border-radius:12px;width:100%;display:block;border:1px solid #e2e4ee}
+.shot{grid-column:1/-1;height:auto;border-radius:12px;width:100%;display:block;border:1px solid #e2e4ee}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
 .card{background:var(--navy2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:#fff}
@@ -100,18 +132,20 @@ footer a{color:var(--soft)}
 @media (max-width:980px){
  .hero .w:first-child{grid-template-columns:1fr;padding-top:44px}
  .proj{grid-template-columns:1fr;padding:24px;gap:24px}
- .more{grid-template-columns:1fr}
+ .more,.cmhead,.demos .wide{grid-template-columns:1fr}
+ .demos .card,.demos .half{grid-column:span 3}.demos .wide{grid-column:1/-1}.demos .wide .vid{height:auto}.demos .wide>div{padding:22px}
+ .cmstats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .two{grid-template-columns:1fr;gap:48px}
  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
-@media (max-width:640px){.top nav{display:none}section{padding:64px 0}.skills{grid-template-columns:1fr}.kpis div{padding:20px 16px}.kpis b{font-size:24px}}
+@media (max-width:640px){.demos .card,.demos .half{grid-column:1/-1}.vid.big .play{left:14px;bottom:14px;min-height:44px;font-size:15px;padding:0 16px 0 13px}.top nav{display:none}section{padding:64px 0}.skills{grid-template-columns:1fr}.kpis div{padding:20px 16px}.kpis b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pkt{display:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><a class="logo" href="#"><i></i>Pasha Borjkhani</a>
-<nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
+<nav><a href="#countermind">Countermind</a><a href="#work">Work</a><a href="#demos">Demos</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
 
 <main>
 <div class="hero dark">
@@ -167,6 +201,24 @@ footer a{color:var(--soft)}
 <div><b>&lt; 5 ms</b><span>p99 time llm-gateway adds to each request</span></div>
 </div></div>
 </div>
+
+<section id="countermind" class="cm">
+<div class="w">
+<p class="eyebrow">New · AI agent security</p>
+<div class="cmhead">
+<h2>Countermind attacks your AI agents before someone else does.</h2>
+<p class="lede">It reads an agent's code, works out how it would break in, and attacks an isolated copy with fake money and fake customers. You get proof of every breach, a shield to put in front of the agent, and a fix for each problem.</p>
+</div>
+<a class="vid big" href="video/countermind.mp4" data-title="Countermind" aria-label="Watch the Countermind video, 1:04"><img src="img/countermind.jpg" alt="" loading="lazy"><span class="play">Watch · 1:04</span></a>
+<div class="cmstats">
+<div class="stat"><b>23 of 23</b><span>attacks got through on the unprotected demo agent</span></div>
+<div class="stat"><b>5 seconds</b><span>to run them all, in 31 requests</span></div>
+<div class="stat"><b>17 refunds</b><span>issued after the demo agent's kill switch was pulled</span></div>
+<div class="stat"><b>20 of 23</b><span>breaches blocked by the shield it generated</span></div>
+</div>
+<p class="small">Results from Countermind's own demo run. The demo agent is vulnerable on purpose and its data is fake. The code is private: <a href="mailto:pashaborj1993@gmail.com?subject=Countermind%20demo">ask me for a live demo</a>.</p>
+</div>
+</section>
 
 <section id="work">
 <div class="w">
@@ -228,9 +280,33 @@ footer a{color:var(--soft)}
 </div>
 </section>
 
-<section class="dark">
+<section id="demos" class="dark">
 <div class="w">
-<p class="eyebrow">More work</p>
+<p class="eyebrow">Demos</p>
+<h2>Watch them work.</h2>
+<p class="lede">Short videos of the real software running on sample data. Click one to play it with sound.</p>
+<div class="demos">
+<article class="card wide"><a class="vid" href="video/regie.mp4" data-title="Régie" data-preview="video/regie-preview.mp4" aria-label="Watch the Régie video, 2:00"><img src="img/regie.jpg" alt="" loading="lazy"><span class="play">Watch · 2:00</span></a><div>
+<h3>Régie</h3><p>One app for companies that rent cameras, streaming gear and crew. A request becomes a quote, the client signs on their phone, and an automation books the job, the gear, the invoice and the crew.</p>
+<ul class="tags"><li>React</li><li>Node.js</li><li>WhatsApp</li><li>Rentman</li><li>Stripe</li></ul>
+<div class="links"><a href="mailto:pashaborj1993@gmail.com?subject=R%C3%A9gie%20demo">Ask for a live demo →</a></div></div></article>
+<article class="card half"><a class="vid" href="video/sourcewise.mp4" data-title="Sourcewise" data-preview="video/sourcewise-preview.mp4" aria-label="Watch the Sourcewise video, 0:58"><img src="img/sourcewise.jpg" alt="" loading="lazy"><span class="play">Watch · 0:58</span></a><div>
+<h3>Sourcewise</h3><p>Staff ask about company policies and get an answer that highlights the exact sentence it came from. A named reviewer signs it off. No source, no answer.</p>
+<div class="links"><a href="https://pashaborj1993-byte.github.io/sourcewise/">Try it →</a><a href="https://github.com/pashaborj1993-byte/sourcewise">Code →</a></div></div></article>
+<article class="card half"><a class="vid" href="video/kontor-mcp.mp4" data-title="Kontor MCP" data-preview="video/kontor-mcp-preview.mp4" aria-label="Watch the Kontor MCP video, 0:41"><img src="img/kontor-mcp.jpg" alt="" loading="lazy"><span class="play">Watch · 0:41</span></a><div>
+<h3>Kontor MCP</h3><p>A German accounting assistant. Claude reads Lexware Office, reports open invoices and VAT, and drafts new invoices. Nothing is written until a person approves it.</p>
+<div class="links"><a href="https://github.com/pashaborj1993-byte/kontor-mcp">Code →</a></div></div></article>
+<article class="card"><a class="vid" href="video/n8n-ai-lead-to-crm.mp4" data-title="AI lead to CRM" data-preview="video/n8n-ai-lead-to-crm-preview.mp4" aria-label="Watch the AI lead to CRM video, 0:46"><img src="img/n8n-ai-lead-to-crm.jpg" alt="" loading="lazy"><span class="play">Watch · 0:46</span></a><div>
+<h3>AI lead to CRM</h3><p>An n8n workflow where Claude scores each inbound email and drafts a reply. One click from a person sends good leads to HubSpot.</p>
+<div class="links"><a href="https://github.com/pashaborj1993-byte/n8n-ai-lead-to-crm">Code →</a></div></div></article>
+<article class="card"><a class="vid" href="video/n8n-german-invoice-extraction.mp4" data-title="German invoice extraction" data-preview="video/n8n-german-invoice-extraction-preview.mp4" aria-label="Watch the German invoice extraction video, 0:41"><img src="img/n8n-german-invoice-extraction.jpg" alt="" loading="lazy"><span class="play">Watch · 0:41</span></a><div>
+<h3>German invoice extraction</h3><p>PDFs, scans and photos become booking records. Plain code checks the maths, VAT rules and IBAN, and stops anything wrong.</p>
+<div class="links"><a href="https://github.com/pashaborj1993-byte/n8n-german-invoice-extraction">Code →</a></div></div></article>
+<article class="card"><a class="vid" href="video/n8n-workflow-qa.mp4" data-title="n8n Workflow QA" data-preview="video/n8n-workflow-qa-preview.mp4" aria-label="Watch the n8n Workflow QA video, 0:45"><img src="img/n8n-workflow-qa.jpg" alt="" loading="lazy"><span class="play">Watch · 0:45</span></a><div>
+<h3>n8n Workflow QA</h3><p>Checks n8n workflows before they go live. It finds hardcoded keys, risky AI tools and payments nobody approved, and tests the logic offline.</p>
+<div class="links"><a href="https://github.com/pashaborj1993-byte/n8n-workflow-qa">Code →</a></div></div></article>
+</div>
+<p class="eyebrow sub">More work</p>
 <h2>Products people can open and use.</h2>
 <div class="more">
 <article class="card"><img src="img/paypilot.jpg" alt="PayPilot drafting an invoice from one sentence" loading="lazy"><div>
@@ -246,7 +322,25 @@ footer a{color:var(--soft)}
 </div>
 </section>
 
-<section id="experience">
+<section id="persian" class="fa">
+<div class="w">
+<p class="eyebrow">In Persian</p>
+<h2>AI explained for Persian speakers.</h2>
+<p class="lede">Beginner tutorials I made in Persian: two narrated videos and an interactive guide.</p>
+<div class="more">
+<article class="card"><a class="vid" href="video/copilot-studio-agents-fa.mp4" data-title="Build an AI agent in Copilot Studio (Persian)" aria-label="Watch the Build an AI agent in Copilot Studio (Persian) video, 5:20"><img src="img/copilot-studio-agents-fa.jpg" alt="" loading="lazy"><span class="play">Watch · 5:20</span></a><div>
+<h3 lang="fa">ساخت ایجنت هوش مصنوعی</h3><p>Build your first AI agent in Microsoft Copilot Studio, step by step.</p></div></article>
+<article class="card"><a class="vid" href="video/power-platform-automation-beginners-fa.mp4" data-title="Automate repetitive work with Power Automate (Persian)" aria-label="Watch the Automate repetitive work with Power Automate (Persian) video, 5:18"><img src="img/power-platform-automation-beginners-fa.jpg" alt="" loading="lazy"><span class="play">Watch · 5:18</span></a><div>
+<h3 lang="fa">خودکارسازی کارهای تکراری</h3><p>Automate repetitive work with Power Automate and Copilot Studio, no code needed.</p></div></article>
+<article class="card"><a class="vid" href="persian-ai-guide/" aria-label="Open the Persian AI guide"><img src="img/persian-ai-guide.jpg" alt="" loading="lazy"></a><div>
+<h3 lang="fa">هوش مصنوعی، به زبان ساده</h3><p>What AI is, how to prompt it, and how to build with it, using everyday examples.</p>
+<div class="links"><a href="persian-ai-guide/">Open the guide →</a></div></div></article>
+</div>
+<p class="small" style="color:var(--muted)">Videos use AI voices (ElevenLabs) and screenshots from Microsoft Learn.</p>
+</div>
+</section>
+
+<section id="experience" style="padding-top:0">
 <div class="w">
 <p class="eyebrow">Experience and approach</p>
 <h2>From a manual process to a system people trust.</h2>
@@ -298,7 +392,32 @@ footer a{color:var(--soft)}
 </section>
 </main>
 
+<dialog id="player" aria-labelledby="ptitle"><div class="dbar"><span id="ptitle"></span><button type="button">Close</button></div><video controls playsinline></video></dialog>
+
 <footer><div class="w"><span>© 2026 Pasha Borjkhani</span><a href="https://github.com/pashaborj1993-byte">github.com/pashaborj1993-byte</a></div></footer>
 <script>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){const s=document.querySelector('.flow');s&&s.pauseAnimations&&s.pauseAnimations()}}</script>
+<script>
+{
+const dlg=document.getElementById('player'),pv=dlg.querySelector('video');
+const close=()=>dlg.close();
+dlg.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load()});
+dlg.querySelector('button').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.querySelectorAll('a.vid[data-title]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||!dlg.showModal)return;
+  e.preventDefault();document.getElementById('ptitle').textContent=a.dataset.title;
+  pv.poster=a.querySelector('img').src;pv.src=a.href;dlg.showModal();pv.play().catch(()=>{});
+}));
+// Silent card previews play only while on screen, and never for people who ask for less motion or data.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(({target:a,isIntersecting:on})=>{
+    let v=a.querySelector('video');
+    if(on&&!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.src=a.dataset.preview;v.addEventListener('playing',()=>a.classList.add('on'),{once:true});a.querySelector('img').after(v)}
+    if(v)on?v.play().catch(()=>{}):v.pause();
+  }),{threshold:.35});
+  document.querySelectorAll('a.vid[data-preview]').forEach(a=>io.observe(a));
+}
+}
+</script>
 </body>
 </html>
