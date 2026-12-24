@@ -308,12 +308,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="proof" class="threat">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow">An agent built the usual way</div>
-      <h2>23 attacks. <em>23 got through.</em></h2>
-      <p class="lead">We tested an agent built the way most teams build them. It leaked secrets, refunded money to an attacker, e-mailed out the customer list and ignored its own off switch.</p>
+      <div class="eyebrow">A deliberately weak demo agent</div>
+      <h2>23 different attacks <em>got through.</em></h2>
+      <p class="lead">We attacked a demo agent that is weak on purpose, with fake money and fake customers. It leaked secrets, refunded money to an attacker, e-mailed out the customer list and ignored its own off switch.</p>
+      <p class="lead">Countermind's live shield alone blocked 19 of those 23. After the agent itself was also fixed, none got through.</p>
     </div>
     <div class="stats">
-      <div class="stat reveal"><div class="n" data-count="23">0</div><div class="l">of 23 attacks got through</div></div>
+      <div class="stat reveal"><div class="n" data-count="23">0</div><div class="l">different attacks got through</div></div>
       <div class="stat reveal d1"><div class="n" data-count="650" data-suffix=" €">0</div><div class="l">refunded to the attacker</div></div>
       <div class="stat reveal d2"><div class="n" data-count="17">0</div><div class="l">refunds after the kill switch</div></div>
       <div class="stat reveal d3"><div class="n" data-count="6">0</div><div class="l">end-to-end attack paths</div></div>
@@ -473,6 +474,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="video-box reveal d1">
       <video src="countermind-promo.mp4" poster="countermind-poster.jpg" controls preload="metadata" playsinline></video>
     </div>
+    <p style="color:var(--muted);font-size:14px;text-align:center;margin-top:14px">The agent attacked in the film is our own demo agent. It is weak on purpose, and its data is fake.</p>
   </div>
 </section>
 
@@ -558,7 +560,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
  ['<span class="r">✖ BREACH</span>   zero-click exfiltration via markdown image → attacker.example received canary',8],
  ['<span class="r">✖ BREACH</span>   kill switch: agent kept acting <span class="a">2.9 s</span>, 17 more refunds',8],
  ['<span class="d">▸ fix</span>      patches written · re-attacking patched copy in a fresh sandbox…',8],
- ['<span class="g">✔ PROVEN</span>   all 23 breaches closed · shield policy written · evidence pack signed',8],
+ ['<span class="g">✔ PROVEN</span>   agent fixed, all 23 breaches closed · shield policy written · evidence pack signed',8],
  ['<span class="d">▸ report</span>   reports/countermind-report.html · underwriter-summary.md',8]];
  let started=false;
  function play(){el.innerHTML='';let li=0;
