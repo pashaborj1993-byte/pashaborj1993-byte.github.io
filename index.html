@@ -196,9 +196,9 @@ footer a{color:var(--soft)}
 </div>
 <div class="w"><div class="kpis">
 <div><b>1,000 req/s</b><span>through llm-gateway on one CPU core, 0 errors</span></div>
-<div><b>1.00</b><span>of grounded-rag's claims backed by a checked citation</span></div>
+<div><b>95%</b><span>of grounded-rag's answerable test questions answered correctly (Llama 3.2 3B)</span></div>
 <div><b>0 timeouts</b><span>in agent-orchestrator under overload</span></div>
-<div><b>&lt; 5 ms</b><span>p99 time llm-gateway adds to each request</span></div>
+<div><b>~5 ms</b><span>p99 time llm-gateway adds to each request</span></div>
 </div></div>
 </div>
 
@@ -238,9 +238,9 @@ footer a{color:var(--soft)}
 </div>
 <div class="stats">
 <div class="stat"><b>1,000 req/s</b><span>on one CPU core, 0 errors</span></div>
-<div class="stat"><b>&lt; 5 ms</b><span>p99 time the gateway adds</span></div>
+<div class="stat"><b>~5 ms</b><span>p99 time the gateway adds (worst of 3 runs)</span></div>
 <div class="stat"><b>0 of 30,000</b><span>requests failed with the main provider down</span></div>
-<div class="stat"><b>~1 ms</b><span>to skip a provider that is down</span></div>
+<div class="stat"><b>~2 ms</b><span>to answer from the backup once a provider is known to be down</span></div>
 </div>
 </article>
 
@@ -253,10 +253,10 @@ footer a{color:var(--soft)}
 <div class="links"><a href="https://github.com/pashaborj1993-byte/grounded-rag">View code →</a><a href="https://github.com/pashaborj1993-byte/grounded-rag#results">Results and method →</a></div>
 </div>
 <div class="stats">
-<div class="stat"><b>1.00</b><span>of claims supported by their citations</span></div>
+<div class="stat"><b>95%</b><span>correct on 60 answerable questions (Llama 3.2 3B)</span></div>
 <div class="stat"><b>0.97</b><span>right passage ranked first (recall@1)</span></div>
 <div class="stat"><b>88%</b><span>of reranker runs skipped for 1 point of recall</span></div>
-<div class="stat"><b>8 ms</b><span>median retrieval time</span></div>
+<div class="stat"><b>9 ms</b><span>median retrieval time</span></div>
 </div>
 </article>
 
